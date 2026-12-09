@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.12] - 2026-12-09
+
+### Changed
+- Picks up game-common 1.24.0: a shared Display setting in the menu (larger
+  text, thicker grid lines, landscape controls on the left; one choice for
+  every game), and the Records screen and Daily Challenge solves where the
+  game reports them.
+
 ## [1.1.11] - 2026-12-09
 
 ### Fixed
