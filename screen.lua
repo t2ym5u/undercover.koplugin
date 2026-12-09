@@ -34,6 +34,7 @@ local T               = require("ffi/util").template
 local MenuHelper  = require("menu_helper")
 local ScreenBase  = require("screen_base")
 local SeenHistory = require("seen_history")
+local Timer       = require("timer")
 local Game        = lrequire("game")
 local PlayersMenu = lrequire("players")
 
@@ -442,14 +443,26 @@ end
 -- Discussion timer: redraws only its own box, once a second
 -- ---------------------------------------------------------------------------
 
+-- The countdown reads a game-common Timer (paused while the reader sleeps)
+-- instead of taking one second off per tick: a tick runs late when a repaint
+-- is slow, and the discussion used to last longer than announced.
+function UndercoverScreen:_clockLeft()
+    if not self._clock then return self.time_left end
+    return math.max(0, self._clock_base - math.floor(self._clock:getElapsed()))
+end
+
 function UndercoverScreen:onToggleTimer()
     if self.timer_running then
+        self.time_left = self:_clockLeft()
         self:_stopCountdown()
     else
         if self.time_left <= 0 then self.time_left = self.timer_secs end
         self.timer_running = true
         self._tick_gen = (self._tick_gen or 0) + 1
         local gen = self._tick_gen
+        self._clock = Timer:new()
+        self._clock:start()
+        self._clock_base = self.time_left
         self:schedule(1, function() self:_onTick(gen) end)
     end
     self:_refresh()
@@ -458,26 +471,28 @@ end
 function UndercoverScreen:_stopCountdown()
     self.timer_running = false
     self._tick_gen = (self._tick_gen or 0) + 1
+    if self._clock then self._clock:stop() end
+    self._clock = nil
 end
 
 function UndercoverScreen:_onTick(gen)
-    if gen ~= self._tick_gen then return end
-    self.time_left = math.max(0, self.time_left - 1)
-    if self.timer_widget then
-        self.timer_widget:setText(timerLabel(self.time_left) or "0:00")
-        local box = self.timer_box
-        UIManager:setDirty(self, function()
-            return "fast", box and box.dimen and Geom:new{
-                x = box.dimen.x, y = box.dimen.y, w = box.dimen.w, h = box.dimen.h } or self.dimen
-        end)
-    end
+    if gen ~= self._tick_gen or not self._clock then return end
+    self.time_left = self:_clockLeft()
     if self.time_left <= 0 then
         self:_stopCountdown()
         self:_refresh()
         UIManager:show(InfoMessage:new{ text = _("Time's up — vote!"), timeout = 3 })
-    else
-        self:schedule(1, function() self:_onTick(gen) end)
+        return
     end
+    -- Only the countdown changes: repaint just its box (fixed size).
+    if self.timer_widget then
+        local text = timerLabel(self.time_left) or "0:00"
+        if text ~= self.timer_widget.text then
+            self.timer_widget:setText(text)
+            self:repaintPart(self.timer_box)
+        end
+    end
+    self:schedule(1, function() self:_onTick(gen) end)
 end
 
 -- ---------------------------------------------------------------------------
