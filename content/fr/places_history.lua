@@ -22,7 +22,7 @@ return {
     { "Le premier pas sur la Lune", "Astronaute", "Contrôleur à Houston", "Téléspectateur", "Ingénieur", "Caméraman" },
     { "Le Concorde en plein vol", "Pilote", "Hôtesse", "Homme d'affaires", "Star de cinéma", "Mécanicien navigant" },
     { "Les grottes de Lascaux préhistoriques", "Peintre préhistorique", "Chasseur", "Chamane", "Gardien du feu", "Enfant curieux" },
-    { "Le village gaulois d'Astérix", "Astérix", "Obélix", "Le barde", "Le chef sur son bouclier", "Le druide", "Légionnaire perdu" },
+    { "Le siège d'Alésia", "Vercingétorix", "Jules César", "Légionnaire", "Druide", "Guerrier gaulois", "Espion romain" },
     { "Le camp romain de Babaorum", "Centurion", "Légionnaire", "Espion gaulois", "Cuisinier", "Recrue terrorisée" },
     { "La cour du roi Arthur", "Le roi Arthur", "Merlin", "Chevalier de la Table ronde", "Servante", "Dragon de passage" },
     { "Un galion de pirates", "Capitaine pirate", "Perroquet", "Vigie", "Prisonnier", "Cuisinier unijambiste", "Cartographe" },

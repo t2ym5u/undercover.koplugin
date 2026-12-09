@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.13] - 2026-12-09
+
+### Changed
+- Picks up game-common 1.25.0: board zoom with clue bands on every side,
+  board refreshes through the screen.
+- Content no longer uses characters or works under trademark or current
+  copyright (cartoon, comic, film, TV, video-game and toy franchises, Le Petit
+  Prince) nor Guy Fawkes. About 117 English and 106 French "pop" pairs, 41
+  English and 72 French "kids" pairs and 36 places were replaced with
+  public-domain stories, fables, nursery rhymes, myths, real performers and
+  athletes, art forms and traditional games. Pair and place counts are
+  unchanged (within one); seeded picks (daily challenge, duo codes) may differ
+  from the previous version.
+
 ## [1.1.12] - 2026-12-09
 
 ### Changed

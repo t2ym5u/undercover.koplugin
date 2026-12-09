@@ -51,7 +51,7 @@ return {
     { "Le canal du Midi en péniche", "Éclusier", "Plaisancier", "Cycliste", "Canard", "Capitaine novice" },
     { "Le Grand Bazar d'Istanbul", "Marchand de tapis", "Touriste", "Vendeur de thé", "Chat errant", "Guide" },
     { "Les temples d'Angkor", "Moine", "Archéologue", "Guide", "Singe voleur", "Touriste" },
-    { "La cité de Pétra en Jordanie", "Bédouin", "Chamelier", "Archéologue", "Touriste", "Indiana Jones" },
+    { "La cité de Pétra en Jordanie", "Bédouin", "Chamelier", "Archéologue", "Touriste", "Chasseur de trésors" },
     { "Le Christ rédempteur de Rio", "Guide", "Touriste qui fait les bras", "Vendeur", "Photographe", "Ouvrier sur l'échafaudage" },
     { "La tour de Pise qui penche", "Touriste qui la retient", "Guide", "Architecte inquiet", "Vendeur de glaces", "Photographe" },
     { "La Sainte-Chapelle un jour de soleil", "Guide", "Vitrailliste", "Touriste ébloui", "Gardien", "Musicien" },
